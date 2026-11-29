@@ -49,6 +49,12 @@ Real run against [`examples/runbook.md`](examples/runbook.md) with a local `qwen
 
 Asking about something not in the documents returns `"I don't know: no relevant passages were found."` without calling the LLM.
 
+## 🐳 Docker
+
+```sh
+docker build -t askdocs-rag . && docker run -p 8000:8000 askdocs-rag
+```
+
 ## ⚙️ Configuration
 
 | Variable | Default | Purpose |
