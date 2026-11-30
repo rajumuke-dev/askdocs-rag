@@ -7,6 +7,12 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 TOKEN = re.compile(r"\w+")
+# Common English function words. Without this, "What is the ...?" matches every passage containing "is" or "the".
+STOPWORDS = frozenset(
+    "a an and are as at be been but by can could did do does for from had has have how i if in into is it its me my "
+    "not of on or our should so than that the their them then there these they this to us was we were what when "
+    "where which who why will with would you your".split()
+)
 SYSTEM_PROMPT = (
     "Answer the question using only the numbered context passages. "
     "Cite the passages you use like [1]. If the passages do not contain the answer, say you don't know. "
@@ -19,7 +25,7 @@ LLM = Callable[[Messages], str]
 
 
 def tokenize(text: str) -> list[str]:
-    return TOKEN.findall(text.lower())
+    return [t for t in TOKEN.findall(text.lower()) if t not in STOPWORDS]
 
 
 def chunk(text: str, size: int = 200, overlap: int = 40) -> list[str]:

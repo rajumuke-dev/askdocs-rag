@@ -20,6 +20,14 @@ def test_search_ranks_relevant_passage_first():
     assert idx.search("???") == []
 
 
+def test_stopwords_alone_do_not_match():
+    idx = Index()
+    idx.add("tls.md", "The certificate is renewed by the on-call engineer. What it needs is the CA bundle.")
+    assert idx.search("What is the office wifi password?") == []
+    assert answer(idx, "What is the office wifi password?", None) == (NO_ANSWER, [])
+    assert idx.search("What is the certificate?")[0].source == "tls.md"
+
+
 def test_re_adding_a_document_replaces_it():
     idx = Index()
     idx.add("a.md", "old content about kafka")
