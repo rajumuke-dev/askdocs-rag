@@ -8,6 +8,10 @@ A small, dependency-light **RAG (Retrieval-Augmented Generation)** service: uplo
 
 It is the retrieval component of the upcoming **IncidentPilot** project (runbook search for on-call agents).
 
+![askdocs-rag answering a question from an uploaded runbook with a cited source](docs/demo.gif)
+
+<sub>Real run of the Docker image in extractive mode (no LLM configured) against <a href="examples/runbook.md">examples/runbook.md</a>.</sub>
+
 ## ✨ Features
 
 - **BM25 (Best Matching 25) retrieval** implemented in ~40 lines, no vector database or ML (Machine Learning) libraries needed
